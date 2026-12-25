@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "mg.update-center",
+  "name": "Update center",
+  "version": "0.1.0",
+  "author": "mg",
+  "description": "All of your updates in one place",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Update center",
+    "description": "All of your updates in one place",
+    "category": "System",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}

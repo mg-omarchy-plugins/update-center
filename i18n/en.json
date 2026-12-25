@@ -1,0 +1,65 @@
+{
+  "title": "Update center",
+  "source.system": "System",
+  "source.aur": "AUR packages",
+  "source.mise": "Developer tools",
+  "source.flatpak": "Flatpak apps",
+  "source.plugins": "Omarchy plugins",
+  "source.themes": "Omarchy themes",
+  "source.neovim": "Neovim",
+  "source.npm": "npm programs",
+  "source.uv": "Python programs",
+  "updates": {
+    "one": "%1 update",
+    "other": "%1 updates"
+  },
+  "upToDate": "Up to date",
+  "allUpToDate": "Everything is up to date",
+  "status.checking": "Checking…",
+  "status.waiting": "Waiting",
+  "status.updating": "Updating…",
+  "status.done": "Updated",
+  "status.failed": "Failed",
+  "status.cancelled": "Cancelled",
+  "status.unknown": "Couldn’t check",
+  "checking": "Checking…",
+  "updating": "Updating…",
+  "never": "Not checked yet",
+  "justNow": "Checked just now",
+  "minutes": {
+    "one": "Checked %1 minute ago",
+    "other": "Checked %1 minutes ago"
+  },
+  "hours": {
+    "one": "Checked %1 hour ago",
+    "other": "Checked %1 hours ago"
+  },
+  "days": {
+    "one": "Checked %1 day ago",
+    "other": "Checked %1 days ago"
+  },
+  "startup": "Check at startup",
+  "check": "Check now",
+  "updateAll": "Update all",
+  "update": "Update",
+  "log": "View log",
+  "starting": "Starting…",
+  "more": {
+    "one": "and %1 more",
+    "other": "and %1 more"
+  },
+  "restart.title": "Restart to finish updating",
+  "restart.now": "Restart now",
+  "restart.sure": "Click again to restart",
+  "restart.kernel": "new kernel",
+  "restart.graphics": "new graphics driver",
+  "restart.system": "new system core",
+  "restart.microcode": "new processor microcode",
+  "restart.hyprland": "new Hyprland",
+  "restart.other": "asked for by Omarchy",
+  "password": "Your password is needed to install updates.",
+  "note.done": "Updates installed",
+  "note.failed": "Some updates failed",
+  "note.failedBody": "The update center has the log.",
+  "note.restart": "Restart to finish updating."
+}

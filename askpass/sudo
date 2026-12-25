@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# Comes before the real sudo while updating from the window, where there is no
+# terminal to ask for the password in. sudo asks through the askpass beside
+# this instead. It is only called for what sudo would have asked for anyway.
+exec /usr/bin/sudo -A "$@"
