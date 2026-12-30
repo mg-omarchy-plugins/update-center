@@ -1,5 +1,7 @@
 # Update center
 
+[![Version](https://img.shields.io/github/v/release/mg-omarchy-plugins/update-center?label=version)](https://github.com/mg-omarchy-plugins/update-center/releases)
+
 All of your updates in one place, for [Omarchy](https://omarchy.org). An icon in
 the bar counts what is waiting. Its window lists it, installs it, shows how far
 it is, and says when a restart is needed and why.
@@ -76,6 +78,10 @@ Then add the name to `ORDER` in `updates.py`, and `source.<name>` to
 ```sh
 python3 tests/test_updates.py
 ```
+
+## Versions
+
+The [releases page](https://github.com/mg-omarchy-plugins/update-center/releases) says what changed in each version. The middle number goes up for new features, the last one for fixes. `omarchy plugin update mg.update-center` brings the newest.
 
 ## License
 
