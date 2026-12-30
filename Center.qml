@@ -46,7 +46,9 @@ PanelKeyCatcher {
     var status = source.status || ""
     // One that is done but still lists something has updates again.
     if (status && !(status === "done" && source.items.length > 0)) return strings.t("status." + status)
-    return source.items.length > 0 ? strings.tn("updates", source.items.length).arg(number(source.items.length)) : strings.t("upToDate")
+    if (source.items.length > 0) return strings.tn("updates", source.items.length).arg(number(source.items.length))
+    // What is only a notice cannot vouch for everything.
+    return strings.t(source.notice ? "noneKnown" : "upToDate")
   }
   readonly property string underway: {
     var one = sources.filter(function(source) { return source.status === "updating" })[0]
@@ -211,7 +213,7 @@ PanelKeyCatcher {
             }
             Button {
               id: one
-              visible: row.waits && !panel.busy && (area.containsMouse || hot || panel.cursor === row.index)
+              visible: row.waits && !row.source.notice && !panel.busy && (area.containsMouse || hot || panel.cursor === row.index)
               anchors.right: parent.right
               anchors.rightMargin: Style.space(4)
               anchors.verticalCenter: parent.verticalCenter
@@ -266,6 +268,16 @@ PanelKeyCatcher {
               x: Style.space(20)
               text: panel.strings.tn("more", row.source.items.length - 12).arg(panel.number(row.source.items.length - 12))
               opacity: 0.45
+              font.pixelSize: Style.font.caption
+            }
+            Label {
+              visible: !!row.source.notice
+              x: Style.space(20)
+              width: parent.width - Style.space(28)
+              topPadding: Style.space(4)
+              text: panel.strings.t("notice." + row.source.id, "")
+              wrapMode: Text.WordWrap
+              opacity: 0.6
               font.pixelSize: Style.font.caption
             }
           }
@@ -394,7 +406,7 @@ PanelKeyCatcher {
           onClicked: panel.host.check()
         }
         Button {
-          visible: !panel.busy && !!panel.host && panel.host.count > 0
+          visible: !panel.busy && !!panel.host && panel.host.installable > 0
           text: panel.strings.t("updateAll")
           foreground: panel.ink
           background: Style.selectedAccentFill

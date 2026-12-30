@@ -16,9 +16,20 @@ Only what is on your machine is shown.
 | Omarchy plugins and themes | Those installed from git |
 | Neovim | lazy.nvim's plugins and Mason's tools |
 | npm and Python (uv) programs | Those installed globally |
+| Firmware | Only a notice, see below |
 
-Not firmware, since interrupting that can break a machine, and not container
-images, since projects may count on the ones they have.
+Not container images, since projects may count on the ones they have.
+
+### Firmware
+
+Interrupting a firmware update can break a machine, so the update center says
+that there is one and never installs it. Do that from the Omarchy menu, with
+Update, Firmware.
+
+This needs `fwupd` (`omarchy pkg add fwupd`), and shows only when its catalogue,
+the [LVFS](https://fwupd.org), lists something in the machine. "No known updates"
+is no promise: many makers publish firmware, the BIOS above all, only on their own
+site. A check downloads the catalogue, at most once a day, and sends no reports.
 
 ## Install
 
@@ -49,7 +60,8 @@ Add `sources/<name>.sh`, which is run with one of:
 
 - `available`: succeeds when this machine has it
 - `list`: prints what can be updated, as name, old and new version with tabs between
-- `update`: updates it, without asking anything
+- `update`: updates it, without asking anything (not for one in `NOTICE` in `updates.py`,
+  which is only shown)
 
 Then add the name to `ORDER` in `updates.py`, and `source.<name>` to
 `i18n/en.json`.

@@ -9,11 +9,14 @@
   "source.neovim": "Neovim",
   "source.npm": "npm programs",
   "source.uv": "Python programs",
+  "source.firmware": "Firmware",
+  "notice.firmware": "Not installed from here. Plug in the charger, then use the Omarchy menu: Update, Firmware.",
   "updates": {
     "one": "%1 update",
     "other": "%1 updates"
   },
   "upToDate": "Up to date",
+  "noneKnown": "No known updates",
   "allUpToDate": "Everything is up to date",
   "status.checking": "Checking…",
   "status.waiting": "Waiting",
