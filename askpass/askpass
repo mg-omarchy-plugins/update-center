@@ -11,13 +11,25 @@ def quote(text):
     return text.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D")
 
 
+def asking(now):
+    """Tells the window, which has the keyboard, to let the dialog have it."""
+    path = os.environ.get("MG_UPDATE_ASKING")
+    if path:
+        with open(path, "w") as file:
+            file.write("1" if now else "")
+
+
 def main():
     title = os.environ.get("MG_UPDATE_TITLE", "Update center")
     text = os.environ.get("MG_UPDATE_TEXT", "Your password is needed to install updates.")
     commands = ["SETTITLE " + quote(title), "SETPROMPT " + quote(title), "SETDESC " + quote(text), "GETPIN", "BYE"]
-    result = subprocess.run(
-        ["pinentry"], input=("\n".join(commands) + "\n").encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
-    )
+    asking(True)
+    try:
+        result = subprocess.run(
+            ["pinentry"], input=("\n".join(commands) + "\n").encode(), stdout=subprocess.PIPE, stderr=subprocess.DEVNULL
+        )
+    finally:
+        asking(False)
     for line in result.stdout.split(b"\n"):
         if line.startswith(b"D "):
             sys.stdout.buffer.write(unquote_to_bytes(line[2:]) + b"\n")

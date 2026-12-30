@@ -20,6 +20,8 @@ BarWidget {
 
   property var info: ({ checked: 0, activity: "", sources: [], step: "", detail: "", progress: null, result: "", restart: [] })
   property bool startup: true
+  // Whether the password dialog is up, which the askpass says.
+  property bool asking: false
   // Between the click and the first word from the script.
   property string asked: ""
 
@@ -27,7 +29,10 @@ BarWidget {
   readonly property var restart: Array.isArray(info.restart) ? info.restart : []
   readonly property string activity: info.activity || asked
   readonly property bool busy: activity !== ""
-  readonly property int count: sources.reduce(function(sum, source) { return sum + (source.items || []).length }, 0)
+  readonly property int count: waiting(sources)
+  // Without what is only a notice.
+  readonly property int installable: waiting(sources.filter(function(source) { return !source.notice }))
+  function waiting(some) { return some.reduce(function(sum, source) { return sum + (source.items || []).length }, 0) }
 
   FileView {
     id: stateFile
@@ -42,6 +47,13 @@ BarWidget {
       root.info = data
       if (data.activity) root.asked = ""
     }
+  }
+  FileView {
+    path: root.folder + "/asking"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: root.asking = text() !== ""
   }
   FileView {
     path: (Quickshell.env("XDG_CONFIG_HOME") || root.home + "/.config") + "/omarchy/update-center.json"
@@ -74,7 +86,7 @@ BarWidget {
   }
   // Nothing named is everything there is an update for.
   function update(names) {
-    if (busy || count === 0) return
+    if (busy || installable === 0) return
     asked = "updating"
     call(["update",
       "--title=" + strings.t("title"), "--text=" + strings.t("password"),
@@ -119,6 +131,8 @@ BarWidget {
     bar: root.bar
     owner: root
     focusTarget: loadedContent
+    // An open panel holds on to the keyboard, also when a window opens.
+    yielding: root.asking && root.activity === "updating"
     contentWidth: fittedContentWidth(Style.space(400))
     contentHeight: fittedContentHeight(loadedContentHeight)
     content: Component { Center { host: root } }

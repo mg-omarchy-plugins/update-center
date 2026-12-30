@@ -37,6 +37,7 @@ CONFIG_DIR = os.path.join(os.environ.get("XDG_CONFIG_HOME") or HOME + "/.config"
 RUN_DIR = os.path.join(os.environ.get("XDG_RUNTIME_DIR") or STATE_DIR, "mg-update-center")
 STATE = os.path.join(STATE_DIR, "state.json")
 LOG = os.path.join(STATE_DIR, "update.log")
+ASKING = os.path.join(STATE_DIR, "asking")
 CONFIG = os.path.join(CONFIG_DIR, "update-center.json")
 LOCK = os.path.join(RUN_DIR, "lock")
 CANCELLED = os.path.join(RUN_DIR, "cancelled")
@@ -44,8 +45,10 @@ PACMAN_LOG = "/var/log/pacman.log"
 
 # In the order they are updated and shown. Omarchy's update does the second
 # line's as well.
-ORDER = ["system", "aur", "mise", "flatpak", "plugins", "themes", "neovim", "npm", "uv"]
+ORDER = ["system", "aur", "mise", "flatpak", "plugins", "themes", "neovim", "npm", "uv", "firmware"]
 WITH_SYSTEM = ["aur", "mise"]
+# Listed, but never installed from here.
+NOTICE = ["firmware"]
 LIST_TIMEOUT = 300
 
 
@@ -222,7 +225,7 @@ class State:
         for source in self.data["sources"]:
             if source["id"] == name:
                 return source
-        source = {"id": name, "status": "", "items": []}
+        source = {"id": name, "status": "", "items": [], "notice": name in NOTICE}
         self.data["sources"].append(source)
         self.data["sources"].sort(key=lambda s: ORDER.index(s["id"]))
         return source
@@ -434,6 +437,7 @@ def update_environment():
     environment["PATH"] = os.path.join(HERE, "askpass") + ":" + environment.get("PATH", "/usr/bin")
     environment["SUDO_ASKPASS"] = os.path.join(HERE, "askpass", "askpass")
     environment["MG_UPDATE_CANCELLED"] = CANCELLED
+    environment["MG_UPDATE_ASKING"] = ASKING
     environment["TERM"] = "xterm-256color"
     environment.pop("OMARCHY_UPDATE_LOGGED", None)
     return environment
@@ -455,7 +459,7 @@ def command_run(names, texts):
 def update(names, texts):
     state = State()
     state.settle()
-    known = [s["id"] for s in state.data["sources"]]
+    known = [s["id"] for s in state.data["sources"] if s["id"] not in NOTICE]
     names = [name for name in ORDER if name in known and (name in names or not names and state.source(name)["items"])]
     if "system" in names:
         names = [name for name in names if name not in WITH_SYSTEM]
@@ -481,6 +485,8 @@ def update(names, texts):
             source["status"] = "updating"
             state.data.update(step="", detail="", progress=None)
             state.save()
+            # Left behind if the last one was cut off while asking.
+            open(ASKING, "w").close()
             log.write("==== %s  %s\n" % (name, time.strftime("%Y-%m-%d %H:%M:%S")))
             code = run_logged(script(name) + ["update"], update_environment(), log, changed)
             log.write("==== %s ended with %d\n\n" % (name, code))
